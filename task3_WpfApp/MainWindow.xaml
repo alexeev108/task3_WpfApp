@@ -27,8 +27,20 @@
         </Menu>
         <ToolBarTray Grid.Row="1">
             <ToolBar Margin="5" Padding="5">
-                <ComboBox Margin="5" Padding="5" Width="200" SelectedIndex="0" SelectionChanged="ComboBox_SelectionChanged" ItemsSource="{StaticResource fonts}"/>
-                <ComboBox Margin="5" Padding="5" Width="50" SelectedIndex="2" SelectionChanged="ComboBox_SelectionChanged_1" ItemsSource="{StaticResource sizes}"/>
+                <ComboBox 
+                    Margin="5" 
+                    Padding="5" 
+                    Width="200" 
+                    SelectedIndex="0"                    
+                    ItemsSource="{StaticResource fonts}"
+                    x:Name="cbFont"/>
+                <ComboBox 
+                    Margin="5" 
+                    Padding="5" 
+                    Width="50" 
+                    SelectedIndex="2"                     
+                    ItemsSource="{StaticResource sizes}"
+                    x:Name="cbSize"/>
             </ToolBar>
             <ToolBar Margin="5" Padding="5" >
                 <ToggleButton Click="Button_Click">
@@ -56,8 +68,12 @@
             </ToolBar>
             
         </ToolBarTray>
-        <TextBox x:Name="textBox" Grid.Row="2" Margin="5" Padding="5" FontFamily="Arial" FontSize="16" TextWrapping="Wrap">
-            
+        <TextBox x:Name="textBox" 
+                 Grid.Row="2" Margin="5" 
+                 Padding="5" 
+                 FontFamily="{Binding ElementName=cbFont, Path=Text}" 
+                 FontSize="{Binding ElementName=cbSize, Path=Text}" 
+                 TextWrapping="Wrap">            
         </TextBox>
     </Grid>
 </Window>
